@@ -1,0 +1,198 @@
+/* Spectra v64 Design Tokens — Light/Dark surfaces + 4 independent palettes */
+
+:root {
+  --font-sans: 'Inter', 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-display: 'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+
+  /* Radii measured from reference 1046x664 */
+  --radius-shell: 28px;
+  --radius-card: 18px;
+  --radius-subcard: 14px;
+  --radius-input: 12px;
+  --radius-pill: 999px;
+
+  /* Spacing & Layout */
+  --rail-width: 44px;
+  --header-height: 54px;
+  --grid-gap: 16px;
+
+  /* Motion */
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-spring: cubic-bezier(0.22, 1, 0.36, 1);
+  --dur-fast: 160ms;
+  --dur-med: 280ms;
+  --dur-slow: 520ms;
+  --dur-liquid: 780ms;
+
+  /* Semantic status colors (independent of 4-color accent palette) */
+  --status-success: #16a34a;
+  --status-success-bg: rgba(22, 163, 74, 0.12);
+  --status-danger: #e11d48;
+  --status-danger-bg: rgba(225, 29, 72, 0.11);
+  --status-warning: #d97706;
+  --status-warning-bg: rgba(217, 119, 6, 0.14);
+  --status-info: #2563eb;
+  --status-info-bg: rgba(37, 99, 235, 0.12);
+
+  /* Light theme surfaces (sampled directly from t_14.png / t_3.png) */
+  --bg-outer: #e8e8e8;
+  --bg-shell: #f4f4f4;
+  --bg-card: #ffffff;
+  --bg-inset: #f6f6f7;
+  --bg-inset-hover: #efefef;
+  --bg-pill-active: #141416;
+  --fg-pill-active: #ffffff;
+  --bg-tooltip: #141416;
+  --fg-tooltip: #ffffff;
+  --bg-bar-loss: #1c1c1e;
+  --bg-bar-track: #ececef;
+
+  --fg-primary: #141416;
+  --fg-secondary: #52525b;
+  --fg-muted: #71717a;
+  --fg-subtle: #a1a1aa;
+
+  --border-subtle: rgba(20, 20, 22, 0.06);
+  --border-default: rgba(20, 20, 22, 0.11);
+  --border-strong: rgba(20, 20, 22, 0.2);
+
+  --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.03), 0 4px 12px rgba(0, 0, 0, 0.02);
+  --shadow-popover: 0 14px 36px rgba(0, 0, 0, 0.12), 0 2px 8px rgba(0, 0, 0, 0.06);
+  --shadow-modal: 0 24px 64px rgba(0, 0, 0, 0.22);
+
+  /* Default Berry palette */
+  --accent-1: #c82379;
+  --accent-2: #8a4df0;
+  --accent-3: #f69260;
+  --accent-4: #3fd494;
+  --accent-1-tint: rgba(200, 35, 121, 0.12);
+  --accent-2-tint: rgba(138, 77, 240, 0.12);
+  --accent-3-tint: rgba(246, 146, 96, 0.16);
+  --accent-4-tint: rgba(63, 212, 148, 0.15);
+  --accent-1-grad: linear-gradient(145deg, #e14295 0%, #c82379 52%, #9e145c 100%);
+  --accent-1-glow: rgba(200, 35, 121, 0.30);
+  --accent-1-contrast: #ffffff;
+}
+
+/* Dark theme surfaces (sampled directly from t_64_5.png) */
+:root[data-theme='dark'] {
+  --bg-outer: #040404;
+  --bg-shell: #0f0e11;
+  --bg-card: #18171a;
+  --bg-inset: #212025;
+  --bg-inset-hover: #29282e;
+  --bg-pill-active: #ffffff;
+  --fg-pill-active: #141416;
+  --bg-tooltip: #ffffff;
+  --fg-tooltip: #141416;
+  --bg-bar-loss: #e4e4e7;
+  --bg-bar-track: #27262b;
+
+  --fg-primary: #f5f5f7;
+  --fg-secondary: #c4c4cc;
+  --fg-muted: #93939f;
+  --fg-subtle: #686875;
+
+  --border-subtle: rgba(255, 255, 255, 0.06);
+  --border-default: rgba(255, 255, 255, 0.11);
+  --border-strong: rgba(255, 255, 255, 0.22);
+
+  --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.32), 0 6px 18px rgba(0, 0, 0, 0.24);
+  --shadow-popover: 0 18px 46px rgba(0, 0, 0, 0.56), 0 2px 10px rgba(0, 0, 0, 0.36);
+  --shadow-modal: 0 28px 72px rgba(0, 0, 0, 0.7);
+
+  --status-success: #4ade80;
+  --status-success-bg: rgba(74, 222, 128, 0.14);
+  --status-danger: #fb7185;
+  --status-danger-bg: rgba(251, 113, 133, 0.15);
+  --status-warning: #fbbf24;
+  --status-warning-bg: rgba(251, 191, 36, 0.16);
+  --status-info: #60a5fa;
+  --status-info-bg: rgba(96, 165, 250, 0.15);
+}
+
+/* Four Palettes (independent of light/dark) */
+:root[data-palette='spectrum'] {
+  --accent-1: #6b3cea;
+  --accent-2: #f34a88;
+  --accent-3: #84cc16;
+  --accent-3-raw: #b7ed52;
+  --accent-4: #f59e0b;
+  --accent-1-tint: rgba(107, 60, 234, 0.14);
+  --accent-2-tint: rgba(243, 74, 136, 0.14);
+  --accent-3-tint: rgba(183, 237, 82, 0.24);
+  --accent-4-tint: rgba(247, 179, 65, 0.18);
+  --accent-1-grad: linear-gradient(145deg, #8358ff 0%, #6b3cea 52%, #4f22c8 100%);
+  --accent-1-glow: rgba(107, 60, 234, 0.30);
+}
+
+:root[data-palette='citrus'] {
+  --accent-1: #e45632;
+  --accent-2: #f7c93e;
+  --accent-3: #38c57a;
+  --accent-4: #864bef;
+  --accent-1-tint: rgba(228, 86, 50, 0.14);
+  --accent-2-tint: rgba(247, 201, 62, 0.20);
+  --accent-3-tint: rgba(56, 197, 122, 0.15);
+  --accent-4-tint: rgba(134, 75, 239, 0.14);
+  --accent-1-grad: linear-gradient(145deg, #f27550 0%, #e45632 52%, #b93a1b 100%);
+  --accent-1-glow: rgba(228, 86, 50, 0.28);
+}
+
+:root[data-palette='lagoon'] {
+  --accent-1: #1aac8b;
+  --accent-2: #f26c5a;
+  --accent-3: #eac249;
+  --accent-4: #9c62f5;
+  --accent-1-tint: rgba(26, 172, 139, 0.14);
+  --accent-2-tint: rgba(242, 108, 90, 0.15);
+  --accent-3-tint: rgba(234, 194, 73, 0.20);
+  --accent-4-tint: rgba(156, 98, 245, 0.15);
+  --accent-1-grad: linear-gradient(145deg, #2cc5a3 0%, #1aac8b 52%, #0e8268 100%);
+  --accent-1-glow: rgba(26, 172, 139, 0.28);
+}
+
+:root[data-palette='berry'] {
+  --accent-1: #c82379;
+  --accent-2: #8a4df0;
+  --accent-3: #f69260;
+  --accent-4: #3fd494;
+  --accent-1-tint: rgba(200, 35, 121, 0.13);
+  --accent-2-tint: rgba(138, 77, 240, 0.13);
+  --accent-3-tint: rgba(246, 146, 96, 0.17);
+  --accent-4-tint: rgba(63, 212, 148, 0.15);
+  --accent-1-grad: linear-gradient(145deg, #e14295 0%, #c82379 52%, #9e145c 100%);
+  --accent-1-glow: rgba(200, 35, 121, 0.30);
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --dur-fast: 1ms;
+    --dur-med: 1ms;
+    --dur-slow: 1ms;
+    --dur-liquid: 1ms;
+  }
+}
+
+:root[data-motion='reduced'] {
+  --dur-fast: 1ms;
+  --dur-med: 1ms;
+  --dur-slow: 1ms;
+  --dur-liquid: 1ms;
+}
+
+/* Native View Transition liquid reveal (wavefront expanding from trigger origin) */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+::view-transition-old(root) {
+  z-index: 1;
+}
+
+::view-transition-new(root) {
+  z-index: 9999;
+}

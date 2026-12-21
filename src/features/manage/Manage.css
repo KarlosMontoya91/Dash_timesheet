@@ -1,0 +1,112 @@
+/* Manage 3D Card Flip & Controls */
+.card-stage {
+  perspective: 1100px;
+  width: 100%;
+  max-width: 340px;
+  height: 200px;
+  margin: 0 auto 12px;
+}
+
+.card-3d {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+  transition: transform 560ms var(--ease-spring);
+  cursor: pointer;
+}
+
+.card-3d.is-flipped {
+  transform: rotateY(180deg);
+}
+
+.card-face {
+  position: absolute;
+  inset: 0;
+  backface-visibility: hidden;
+  border-radius: 18px;
+  padding: 18px 20px;
+  color: #ffffff;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  overflow: hidden;
+  box-shadow: 0 16px 34px rgba(0, 0, 0, 0.25);
+}
+
+.card-face.is-obsidian {
+  background: radial-gradient(circle at 80% 20%, #2a2a31 0%, #141418 55%, #0a0a0c 100%);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.card-face.is-prism {
+  background: linear-gradient(135deg, var(--accent-1) 0%, var(--accent-2) 55%, var(--accent-4) 100%);
+}
+
+.card-face.is-frozen {
+  filter: saturate(0.25) brightness(0.85);
+}
+
+.card-back {
+  transform: rotateY(180deg);
+  padding: 18px 0;
+}
+
+.card-magstripe {
+  height: 36px;
+  background: rgba(0, 0, 0, 0.65);
+  margin-top: 4px;
+}
+
+.card-action-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.card-action-tile {
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-inset);
+  border-radius: 13px;
+  padding: 11px 6px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  font-size: 11.5px;
+  font-weight: 500;
+  color: var(--fg-primary);
+  transition: background var(--dur-fast), border-color var(--dur-fast);
+}
+
+.card-action-tile:hover {
+  background: var(--bg-inset-hover);
+}
+
+.card-action-tile.is-active {
+  border-color: var(--accent-1);
+  color: var(--accent-1);
+}
+
+.range-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 6px;
+  border-radius: 999px;
+  background: var(--bg-bar-track);
+  outline: none;
+}
+
+.range-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: var(--accent-1);
+  border: 2.5px solid #fff;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.25);
+  cursor: pointer;
+}
